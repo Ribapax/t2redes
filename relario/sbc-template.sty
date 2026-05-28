@@ -1,0 +1,54 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sbc-template}[2026/05/26 SBC-like article template]
+
+\RequirePackage[a4paper,top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
+\RequirePackage{times}
+\RequirePackage{setspace}
+
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+\sloppy
+
+\makeatletter
+\def\@address{}
+
+\newcommand{\inst}[1]{\textsuperscript{#1}}
+\newcommand{\address}[1]{\gdef\@address{#1}}
+\newcommand{\email}[1]{\texttt{#1}}
+
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\Large\bfseries\@title\par}
+    \vspace{0.8cm}
+    {\normalsize\@author\par}
+    \vspace{0.4cm}
+    {\small\@address\par}
+  \end{center}
+  \vspace{0.3cm}
+}
+
+\renewenvironment{abstract}{%
+  \begin{center}\bfseries Abstract\end{center}
+  \begin{quote}\small
+}{%
+  \end{quote}
+}
+
+\newenvironment{resumo}{%
+  \begin{center}\bfseries Resumo\end{center}
+  \begin{quote}\small
+}{%
+  \end{quote}
+}
+
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.5ex \@plus -0.5ex \@minus -.2ex}%
+  {0.8ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.2ex \@plus -0.4ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother

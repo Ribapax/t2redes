@@ -86,13 +86,19 @@ control SwitchIngress(
             meta.aux3 = secret_token2.read(0);
             meta.aux4 = secret_token3.read(0);
 
-            // P4_16, secao 14: o control expressa o fluxo de processamento.
-            // A mensagem so continua se o token do pacote bater com o estado.
-            if (ready != 1 ||
-                hdr.secret_msg.token0 != meta.aux1 ||
-                hdr.secret_msg.token1 != meta.aux2 ||
-                hdr.secret_msg.token2 != meta.aux3 ||
-                hdr.secret_msg.token3 != meta.aux4) {
+            if (ready != 1) {
+                drop_packet();
+            }
+            if (hdr.secret_msg.token0 != meta.aux1) {
+                drop_packet();
+            }
+            if (hdr.secret_msg.token1 != meta.aux2) {
+                drop_packet();
+            }
+            if (hdr.secret_msg.token2 != meta.aux3) {
+                drop_packet();
+            }
+            if (hdr.secret_msg.token3 != meta.aux4) {
                 drop_packet();
             }
         } else {

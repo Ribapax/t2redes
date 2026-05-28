@@ -90,8 +90,8 @@ gravacao do segredo no data plane.
 
 ### 4.3. Por que quatro registradores?
 
-O enunciado informa que o token deve ter 16 bytes e tambem da a dica de usar
-multiplos registradores porque os valores tem no maximo 32 bits. Portanto:
+O enunciado informa que o token deve ter 16 bytes. A solucao guarda esse valor
+como quatro palavras de 32 bits, o que deixa a comparacao simples no ingress:
 
 - 16 bytes = 128 bits;
 - 128 bits / 32 bits = 4 partes;
@@ -235,6 +235,8 @@ sudo python3 src/secret/send_secret_packet.py send \
 ```
 
 Resultado esperado: o pacote nao aparece no `tcpdump`, porque foi dropado.
+
+Na validacao final no simulador, a compilacao de `secret` terminou com sucesso. O pacote com token correto apareceu uma vez na porta de saida; o pacote com token errado, o pacote de configuracao e um pacote Ethernet comum nao apareceram na captura.
 
 ## 7. Resumo para apresentacao oral
 

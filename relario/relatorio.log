@@ -1,0 +1,440 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  27 MAY 2026 12:24
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**relario/relatorio.tex
+(./relario/relatorio.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/base/size12.clo
+File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+) (relario/sbc-template.sty
+Package: sbc-template 2026/05/26 SBC-like article template
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count283
+\Gm@cntv=\count284
+\c@Gm@tempcnt=\count285
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
+\Gm@dimlist=\toks18
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/psnfss/times.sty
+Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/setspace/setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+))
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen157
+\Gin@req@width=\dimen158
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks19
+\inpenc@posthook=\toks20
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 11
+6.
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/psnfss/t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+))
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/generic/babel/babel.sty
+Package: babel 2026/02/14 v26.3 The multilingual framework for LuaLaTeX, pdfLaT
+eX and XeLaTeX
+\babel@savecnt=\count286
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
+ne 2078.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
+ne 2080.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
+e 2082.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
+e 2083.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
+on input line 2084.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
+on input line 2086.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
+on input line 2111.
+\U@D=\dimen159
+\l@unhyphenated=\language23
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/generic/babel/txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count287
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/generic/babel/locale/pt/babel-brazilian.tex)
+Package babel Info: Importing font and identification data for brazilian
+(babel)             from babel-pt-BR.ini. Reported on input line 4330.
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/generic/babel-portuges/brazilian.ldf
+Language: portuges 2026/01/24 v1.2u Portuguese support from the babel system
+Package babel Info: Hyphen rules for 'brazilian' set to \l@portuguese
+(babel)             (\language20). Reported on input line 100.
+Package babel Info: Making " an active character on input line 132.
+))
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen160
+\lightrulewidth=\dimen161
+\cmidrulewidth=\dimen162
+\belowrulesep=\dimen163
+\belowbottomsep=\dimen164
+\aboverulesep=\dimen165
+\abovetopsep=\dimen166
+\cmidrulesep=\dimen167
+\cmidrulekern=\dimen168
+\defaultaddspace=\dimen169
+\@cmidla=\count288
+\@cmidlb=\count289
+\@aboverulesep=\dimen170
+\@belowrulesep=\dimen171
+\@thisruleclass=\count290
+\@lastruleclass=\count291
+\@thisrulewidth=\dimen172
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/listings/listings.sty
+\lst@mode=\count292
+\lst@gtempboxa=\box53
+\lst@token=\toks21
+\lst@length=\count293
+\lst@currlwidth=\dimen173
+\lst@column=\count294
+\lst@pos=\count295
+\lst@lostspace=\dimen174
+\lst@width=\dimen175
+\lst@newlines=\count296
+\lst@lineno=\count297
+\lst@maxwidth=\dimen176
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count298
+\lst@skipnumbers=\count299
+\lst@framebox=\box54
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count300
+) (relario/relatorio.aux
+Package babel Info: 'brazilian' activates 'portuges' shorthands.
+(babel)             Reported on input line 5.
+)
+\openout1 = `relatorio.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(85.35826pt, 455.24411pt, 56.9055pt)
+* v-part:(T,H,B)=(85.35826pt, 702.78308pt, 56.9055pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=455.24411pt
+* \textheight=702.78308pt
+* \oddsidemargin=13.08827pt
+* \evensidemargin=13.08827pt
+* \topmargin=-23.91173pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=44.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count301
+\scratchdimen=\dimen177
+\scratchbox=\box55
+\nofMPsegments=\count302
+\nofMParguments=\count303
+\everyMPshowfont=\toks22
+\MPscratchCnt=\count304
+\MPscratchDim=\dimen178
+\MPnumerator=\count305
+\makeMPintoPDFobject=\count306
+\everyMPtoPDFconversion=\toks23
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+\c@lstlisting=\count307
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 33.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 33.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 33.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 45
+.
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/psnfss/t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+) [1
+
+{/nix/store/gk0jdvsb4y8y9pz72kz769wl8azgwvm0-texlive-combined-2025/share/texmf-
+var/fonts/map/pdftex/updmap/pdftex.map}{/nix/store/slxn0kcj9adfq6089wdq26grza61
+89xi-texlive-combined-2025-texmfdist/fonts/enc/dvips/base/8r.enc}]
+Underfull \hbox (badness 1701) in paragraph at lines 79--80
+[]\T1/ptm/m/n/12 No ar-quivo \T1/pcr/m/n/12 parser.p4\T1/ptm/m/n/12 , de-pois d
+e ex-trair o ca-be-ça-lho Ether-net, o par-ser ve-
+ []
+
+
+Underfull \hbox (badness 3989) in paragraph at lines 79--80
+\T1/ptm/m/n/12 ri-fica \T1/pcr/m/n/12 hdr.ethernet.ether_type\T1/ptm/m/n/12 . S
+e o va-lor for \T1/pcr/m/n/12 0x88B5\T1/ptm/m/n/12 , o par-ser ex-trai
+ []
+
+
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+(/nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/te
+x/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) [2]
+Underfull \hbox (badness 10000) in paragraph at lines 165--166
+[]\T1/ptm/m/n/12 O co-mando
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--166
+\T1/pcr/m/n/12 ./p4_build.sh
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--166
+\T1/pcr/m/n/12 secret \T1/ptm/m/n/12 ter-mina com
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 166--166
+[]\T1/ptm/m/n/12 Configuração do
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 167--167
+[]\T1/ptm/m/n/12 Mensagem com
+ []
+
+
+Underfull \hbox (badness 3872) in paragraph at lines 167--167
+[]\T1/ptm/m/n/12 O pa-cote é en-ca-mi-nhado
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 168--168
+[]\T1/ptm/m/n/12 Mensagem com
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 168--169
+[]\T1/ptm/m/n/12 Nenhum pa-cote cor-res-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 168--169
+\T1/ptm/m/n/12 pon-dente apa-rece no
+ []
+
+
+Underfull \hbox (badness 1062) in paragraph at lines 169--169
+[]\T1/ptm/m/n/12 Pacote sem ca-be-
+ []
+
+
+Underfull \hbox (badness 3758) in paragraph at lines 169--170
+[]\T1/ptm/m/n/12 Não há trá-fego en-ca-mi-
+ []
+
+[3] [4] (relario/relatorio.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 5799 strings out of 469005
+ 92349 string characters out of 5447235
+ 787561 words of memory out of 5000000
+ 34439 multiletter control sequences out of 15000+600000
+ 649837 words of font info for 66 fonts, out of 8000000 for 9000
+ 319 hyphenation exceptions out of 8191
+ 72i,10n,79p,639b,1695s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</nix/store/slxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/
+fonts/type1/urw/courier/ucrr8a.pfb></nix/store/slxn0kcj9adfq6089wdq26grza6189xi
+-texlive-combined-2025-texmfdist/fonts/type1/urw/times/utmb8a.pfb></nix/store/s
+lxn0kcj9adfq6089wdq26grza6189xi-texlive-combined-2025-texmfdist/fonts/type1/urw
+/times/utmr8a.pfb>
+Output written on relario/relatorio.pdf (4 pages, 54338 bytes).
+PDF statistics:
+ 33 PDF objects out of 1000 (max. 8388607)
+ 20 compressed objects within 1 object stream
+ 0 named destinations out of 1000 (max. 500000)
+ 1 words of extra memory for PDF output out of 10000 (max. 10000000)
+

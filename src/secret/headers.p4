@@ -2,7 +2,6 @@
     #define _HEADERS_
 
 #include <core.p4>
-#include <v1model.p4>
 
 #if __TARGET_TOFINO__ == 3
 #include <t3na.p4>
@@ -27,9 +26,7 @@ header ethernet_h {
     bit<16> ether_type;
 }
 
-// O token pedido no README tem 16 bytes. Como a dica do enunciado avisa que
-// registradores no Tofino armazenam valores de ate 32 bits, o token e dividido
-// em quatro palavras de 32 bits.
+// O token de 16 bytes foi dividido em quatro palavras de 32 bits.
 header secret_token_h {
     bit<32> token0;
     bit<32> token1;

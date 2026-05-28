@@ -1,0 +1,182 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstdefinestyle{codigo}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{green!40!black},
+  stringstyle=\color{red!60!black}
+}
+
+\title{Túnel Secreto em P4}
+
+\author{Mateus Ribamar\inst{1}}
+
+\address{Departamento de Informática -- Universidade Federal do Paraná (UFPR)\\
+  Curitiba -- PR -- Brasil
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report describes a P4 implementation of a simple secret-token tunnel. The switch stores a 16-byte token in data-plane registers and forwards authenticated messages only when the packet carries the expected token.
+\end{abstract}
+
+\begin{resumo}
+Este relatório descreve a implementação de um túnel secreto em P4. O switch armazena um token de 16 bytes em registradores do plano de dados e encaminha mensagens apenas quando o pacote carrega o token esperado.
+\end{resumo}
+
+\section{Introdução}
+
+O objetivo do trabalho foi implementar, dentro de um switch programável, um filtro que só encaminha mensagens quando elas carregam um token secreto correto. O token possui 16 bytes e fica armazenado no próprio switch, usando registradores disponíveis no modelo Tofino. A solução foi mantida simples, seguindo as restrições do enunciado: uso de \texttt{scapy} para gerar pacotes de teste, implementação da funcionalidade básica primeiro, sem alterar a lógica de setup do control plane, e armazenamento do segredo em registradores.
+
+Os arquivos fonte principais da entrega são \texttt{headers.p4}, \texttt{parser.p4}, \texttt{secret.p4} e o script \texttt{send\_secret\_packet.py}. Também foram usados os scripts do simulador para compilar e iniciar o switch.
+
+\section{Implementação}
+
+A solução define um protocolo simples sobre Ethernet, usando dois EtherTypes experimentais. O primeiro tipo configura o segredo no switch; o segundo transporta mensagens autenticadas.
+
+\begin{table}[h]
+\centering
+\caption{EtherTypes usados pela solução}
+\begin{tabular}{lll}
+\toprule
+EtherType & Função & Conteúdo após Ethernet \\
+\midrule
+\texttt{0x88B5} & Gravar token secreto & Token de 16 bytes \\
+\texttt{0x88B6} & Enviar mensagem autenticada & Token de 16 bytes + payload \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No arquivo \texttt{headers.p4}, foi criado o cabeçalho \texttt{secret\_token\_h}. O token de 128 bits foi dividido em quatro campos de 32 bits para manter simples a gravação e a comparação no ingress.
+
+\begin{lstlisting}[style=codigo]
+header secret_token_h {
+    bit<32> token0;
+    bit<32> token1;
+    bit<32> token2;
+    bit<32> token3;
+}
+\end{lstlisting}
+
+Também foram adicionadas constantes para os EtherTypes \texttt{0x88B5} e \texttt{0x88B6}, além dos campos \texttt{secret\_set} e \texttt{secret\_msg} na estrutura de cabeçalhos. Os campos separados deixam explícito quando o pacote é de configuração e quando é de mensagem.
+
+No arquivo \texttt{parser.p4}, depois de extrair o cabeçalho Ethernet, o parser verifica \texttt{hdr.ethernet.ether\_type}. Se o valor for \texttt{0x88B5}, o parser extrai \texttt{hdr.secret\_set}; se for \texttt{0x88B6}, extrai \texttt{hdr.secret\_msg}. Pacotes com outros EtherTypes são aceitos pelo parser, mas são descartados posteriormente no ingress por não carregarem o cabeçalho secreto exigido.
+
+No arquivo \texttt{secret.p4}, o ingress recebeu cinco registradores: \texttt{secret\_token0}, \texttt{secret\_token1}, \texttt{secret\_token2}, \texttt{secret\_token3} e \texttt{secret\_ready}. Os quatro primeiros armazenam o token de 16 bytes; o último indica se algum segredo já foi configurado, evitando que uma mensagem com token zerado seja aceita antes da primeira configuração.
+
+O fluxo de processamento é o seguinte:
+
+\begin{enumerate}
+  \item A tabela \texttt{forward} executa normalmente o encaminhamento por MAC.
+  \item Se o pacote for do tipo \texttt{secret\_set}, o switch grava as quatro partes do token, marca \texttt{secret\_ready = 1} e descarta o pacote de configuração.
+  \item Se o pacote for do tipo \texttt{secret\_msg}, o switch lê os registradores e compara o token armazenado com o token recebido no pacote.
+  \item Se o token não corresponder, o pacote é descartado.
+  \item Se o token corresponder, o pacote segue pela porta escolhida pela tabela de encaminhamento.
+  \item Pacotes sem cabeçalho secreto também são descartados.
+\end{enumerate}
+
+A tabela \texttt{forward} original foi mantida porque o trabalho não exigia remover o roteamento por MAC. A validação do segredo foi adicionada após a escolha da porta de saída.
+
+\section{Testes}
+
+Os testes usam o script \texttt{src/secret/send\_secret\_packet.py}, que monta quadros Ethernet com \texttt{scapy}. O script aceita tokens como texto de 16 bytes ou como 32 dígitos hexadecimais. O token hexadecimal usado nos exemplos é:
+
+\begin{lstlisting}[style=codigo]
+00112233445566778899aabbccddeeff
+\end{lstlisting}
+
+Com o container do ambiente rodando, a compilação do programa P4 é feita com:
+
+\begin{lstlisting}[style=codigo,language=bash]
+cd /home/dev/project/simulator
+./p4_build.sh secret
+\end{lstlisting}
+
+Em seguida, o switch é iniciado com:
+
+\begin{lstlisting}[style=codigo,language=bash]
+./start_switch.sh secret
+\end{lstlisting}
+
+Para observar os pacotes autenticados chegando ao destino, monitora-se a porta associada ao host de destino:
+
+\begin{lstlisting}[style=codigo,language=bash]
+sudo tcpdump -eni veth8 ether proto 0x88b6
+\end{lstlisting}
+
+Primeiro, grava-se o segredo no switch enviando um pacote de configuração com EtherType \texttt{0x88B5}:
+
+\begin{lstlisting}[style=codigo,language=bash]
+cd /home/dev/project
+sudo python3 src/secret/send_secret_packet.py set \
+  --iface veth0 \
+  --dst 00:00:00:00:00:02 \
+  --token 00112233445566778899aabbccddeeff
+\end{lstlisting}
+
+Depois, envia-se uma mensagem com o token correto:
+
+\begin{lstlisting}[style=codigo,language=bash]
+sudo python3 src/secret/send_secret_packet.py send \
+  --iface veth0 \
+  --dst 00:00:00:00:00:02 \
+  --token 00112233445566778899aabbccddeeff \
+  --payload "mensagem autorizada"
+\end{lstlisting}
+
+Por fim, envia-se uma mensagem com token incorreto:
+
+\begin{lstlisting}[style=codigo,language=bash]
+sudo python3 src/secret/send_secret_packet.py send \
+  --iface veth0 \
+  --dst 00:00:00:00:00:02 \
+  --token ffeeddccbbaa99887766554433221100 \
+  --payload "mensagem bloqueada"
+\end{lstlisting}
+
+\section{Resultados}
+
+A Tabela~\ref{tab:resultados} resume os cenários avaliados e o comportamento esperado para considerar o teste aprovado.
+
+\begin{table}[h]
+\centering
+\caption{Resumo dos testes executados}
+\label{tab:resultados}
+\begin{tabular}{p{3.2cm}p{4.8cm}p{4.6cm}}
+\toprule
+Cenário & Resultado esperado & Critério de verificação \\
+\midrule
+Compilação do P4 & O programa \texttt{secret} compila sem erro. & O comando \texttt{./p4\_build.sh secret} termina com sucesso. \\
+Configuração do segredo & O token é gravado nos registradores e o pacote de configuração é descartado. & O pacote \texttt{0x88B5} não aparece como mensagem encaminhada. \\
+Mensagem com token correto & O pacote é encaminhado pela porta escolhida pela tabela MAC. & O pacote \texttt{0x88B6} aparece no \texttt{tcpdump} da \texttt{veth8}. \\
+Mensagem com token errado & O pacote é descartado pelo ingress. & Nenhum pacote correspondente aparece no \texttt{tcpdump}. \\
+Pacote sem cabeçalho secreto & O pacote é descartado. & Não há tráfego encaminhado para o destino. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na validação final no simulador, o programa \texttt{secret} compilou com sucesso. Depois da configuração da tabela \texttt{forward}, o pacote com token correto apareceu uma vez na porta de saída, enquanto o pacote com token incorreto, o pacote de configuração e um pacote Ethernet comum não apareceram na captura.
+
+Com isso, a solução atende ao requisito principal: somente mensagens que carregam o token secreto correto podem trafegar pelo switch. Pacotes de configuração apenas atualizam o segredo interno, e pacotes sem autenticação válida são bloqueados.
+
+\section{Conclusão}
+
+O trabalho implementou um mecanismo de túnel secreto em P4 usando cabeçalhos Ethernet customizados, parser dedicado, registradores no ingress e validação do token no plano de dados. A solução preserva o encaminhamento MAC existente e adiciona uma etapa de autenticação simples baseada em um token de 16 bytes. Os testes com \texttt{scapy}, \texttt{tcpdump} e os scripts do simulador verificam a configuração do segredo, o encaminhamento com token correto e o descarte de pacotes inválidos.
+
+\end{document}
